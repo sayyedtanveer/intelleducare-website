@@ -4,8 +4,8 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/((?!maintenance|assets).*)",
-      "destination": "/maintenance.html",
+      "source": "/((?!404|assets|index).*)",
+      "destination": "/404.html",
       "permanent": false
     }
   ],
