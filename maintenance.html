@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061329">
+  <meta name="robots" content="noindex, nofollow">
+  <title>IntellEducare — Back Soon</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #061329;
+      --navy-2: #0a1b36;
+      --blue: #20bde6;
+      --orange: #ff922e;
+      --orange-bright: #ffac46;
+      --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-display: Manrope, "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Background atmosphere */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 70% 30%, #073e79 0%, #08274e 25%, transparent 55%),
+        radial-gradient(ellipse at 20% 80%, #0b2a52 0%, transparent 45%),
+        linear-gradient(160deg, #041127 0%, #06162e 50%, #06182f 100%);
+      pointer-events: none;
+    }
+
+    /* Star dots */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, #e7f7ffaa 0 1px, transparent 1.7px),
+        radial-gradient(circle at 25% 65%, #40c7ff66 0 1px, transparent 1.8px),
+        radial-gradient(circle at 42% 10%, #e7f7ff66 0 1px, transparent 1.6px),
+        radial-gradient(circle at 60% 75%, #ffb24e77 0 1px, transparent 1.7px),
+        radial-gradient(circle at 80% 15%, #e7f7ffaa 0 1px, transparent 1.8px),
+        radial-gradient(circle at 90% 55%, #40c7ff55 0 1px, transparent 1.7px),
+        radial-gradient(circle at 15% 45%, #ffb24e44 0 1px, transparent 1.6px);
+      background-size: 220px 190px, 310px 270px, 260px 210px, 340px 300px, 200px 220px, 290px 250px, 350px 280px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Halo rings */
+    .halo {
+      position: fixed;
+      border: 1px solid #51baff22;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .halo-1 { width: 600px; height: 600px; right: -120px; top: -250px; box-shadow: 0 0 0 50px #41aaff06, 0 0 0 110px #41aaff04; }
+    .halo-2 { width: 420px; height: 420px; right: 10%; top: 80px; border-style: dashed; opacity: .5; animation: spin 55s linear infinite; }
+    .halo-3 { width: 500px; height: 500px; left: -180px; bottom: -200px; border-color: #ffb24e22; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes pulse-ring { 0%, 100% { opacity: .5; transform: scale(1); } 50% { opacity: .9; transform: scale(1.04); } }
+    @keyframes spin-gear { to { transform: rotate(360deg); } }
+    @keyframes spin-gear-rev { to { transform: rotate(-360deg); } }
+
+    /* Content card */
+    .card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 52px 44px 44px;
+      max-width: 560px;
+      width: calc(100% - 40px);
+      border: 1px solid #ffffff14;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #0c2244cc, #061329cc);
+      box-shadow: 0 30px 80px #000c2066, inset 0 1px #ffffff0e;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      text-decoration: none;
+    }
+    .brand img { width: 44px; height: 44px; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.05; text-align: left; }
+    .brand-copy strong {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -.065em;
+      color: #f7fbff;
+    }
+    .brand-copy strong span { color: #20c8ed; }
+    .brand-copy small {
+      font-size: .52rem;
+      letter-spacing: .14em;
+      color: #b3c2d9;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* Gear icon illustration */
+    .icon-wrap {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 28px;
+      animation: bob 3.5s ease-in-out infinite;
+    }
+    .gear-outer {
+      position: absolute;
+      inset: 0;
+      animation: spin-gear 12s linear infinite;
+    }
+    .gear-inner {
+      position: absolute;
+      inset: 20px;
+      animation: spin-gear-rev 8s linear infinite;
+    }
+    .gear-outer svg, .gear-inner svg { width: 100%; height: 100%; }
+
+    /* Pulse ring behind icon */
+    .pulse-ring {
+      position: absolute;
+      inset: -12px;
+      border: 2px solid #20bde640;
+      border-radius: 50%;
+      animation: pulse-ring 2.8s ease-in-out infinite;
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      color: #afe9ff;
+    }
+    .eyebrow-dot {
+      display: inline-block;
+      width: 20px;
+      height: 3px;
+      border-radius: 4px;
+      background: var(--orange);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1.1;
+      margin: 0 0 16px;
+      color: #fff;
+    }
+    h1 span { color: var(--orange-bright); }
+
+    p {
+      margin: 0 0 14px;
+      color: #b7c9e4;
+      font-size: .97rem;
+      line-height: 1.72;
+      max-width: 420px;
+    }
+
+    /* Status badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 22px 0 0;
+      padding: 10px 18px;
+      border: 1px solid #3fa8e455;
+      border-radius: 999px;
+      background: #1a73b41a;
+      font-size: .75rem;
+      font-weight: 700;
+      color: #7de3ff;
+      letter-spacing: .04em;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22e5a0;
+      box-shadow: 0 0 8px #22e5a0;
+      animation: pulse-ring 1.8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* Email link */
+    .contact-line {
+      margin-top: 28px;
+      font-size: .78rem;
+      color: #8aaacb;
+    }
+    .contact-line a {
+      color: #60ceff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .contact-line a:hover { color: #fff; }
+
+    /* Footer strip */
+    .footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+      font-size: .65rem;
+      color: #4f6a8f;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 38px 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Atmosphere -->
+  <div class="halo halo-1" aria-hidden="true"></div>
+  <div class="halo halo-2" aria-hidden="true"></div>
+  <div class="halo halo-3" aria-hidden="true"></div>
+
+  <main>
+    <div class="card" role="main">
+
+      <!-- Brand -->
+      <a class="brand" href="/" aria-label="IntellEducare homepage">
+        <img src="assets/brand-mark.svg" width="44" height="44" alt="" aria-hidden="true">
+        <span class="brand-copy">
+          <strong>Intell<span>Educare</span></strong>
+          <small>LEARN · PREPARE · ACHIEVE</small>
+        </span>
+      </a>
+
+      <!-- Gear icon -->
+      <div class="icon-wrap" aria-hidden="true">
+        <div class="pulse-ring"></div>
+        <!-- Outer gear -->
+        <div class="gear-outer">
+          <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M45 18a27 27 0 1 0 0 54A27 27 0 0 0 45 18Zm0 44a17 17 0 1 1 0-34 17 17 0 0 1 0 34Z" fill="#20bde620"/>
+            <path d="M38 7h14v8a23 23 0 0 1 8.3 4.8l7-4 7 12.1-7 4a23 23 0 0 1 0 9.6l7 4-7 12.1-7-4A23 23 0 0 1 52 79v8H38v-8a23 23 0 0 1-8.3-4.8l-7 4L15.7 66l7-4a23 23 0 0 1 0-9.6l-7-4 7-12.1 7 4A23 23 0 0 1 38 15V7Z" fill="#20bde6" fill-opacity=".35" stroke="#20bde6" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <!-- Inner gear -->
+        <div class="gear-inner">
+          <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 5h6v5a14 14 0 0 1 4.5 2.6l4.3-2.5 3 5.2-4.3 2.5a14 14 0 0 1 0 5.2l4.3 2.5-3 5.2-4.3-2.5A14 14 0 0 1 28 32v5h-6v-5a14 14 0 0 1-4.5-2.6l-4.3 2.5-3-5.2 4.3-2.5a14 14 0 0 1 0-5.2l-4.3-2.5 3-5.2 4.3 2.5A14 14 0 0 1 22 10V5Z" fill="#ff922e" fill-opacity=".25" stroke="#ff922e" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="25" cy="22" r="6" fill="#ff922e" fill-opacity=".35" stroke="#ffac46" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Copy -->
+      <span class="eyebrow"><span class="eyebrow-dot"></span> SCHEDULED MAINTENANCE</span>
+      <h1>We'll be <span>back soon.</span></h1>
+      <p>IntellEducare is currently undergoing a scheduled update. We're working hard to get everything running smoothly — the site will be back up shortly.</p>
+      <p>Thank you for your patience.</p>
+
+      <!-- Status -->
+      <div class="status-badge" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        Work in progress — estimated downtime is brief
+      </div>
+
+      <!-- Contact -->
+      <p class="contact-line">
+        Need urgent help? Email us at
+        <a href="mailto:Info@intelleducare.com">Info@intelleducare.com</a>
+      </p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <script>document.write(new Date().getFullYear())</script> IntellEducare. All rights reserved.</p>
+  </footer>
+</body>
+</html>
