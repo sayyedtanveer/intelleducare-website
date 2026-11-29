@@ -2,9 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": ".",
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/(.*)",        "destination": "/maintenance.html" }
+  "redirects": [
+    {
+      "source": "/((?!maintenance|assets).*)",
+      "destination": "/maintenance.html",
+      "permanent": false
+    }
   ],
   "headers": [
     {
